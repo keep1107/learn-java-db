@@ -1,0 +1,42 @@
+用MySQL必需做！！  
+
+下載driver ==>jvm->driver->connect db沒driver就會一直連不上，
+ C:\libs\mysql-connector-j-9.6.0jar(就是mysql的driver)
+=======================================
+<1>先編後執：
+javac -cp ".;C:\libs\mysql-connector-j-9.6.0.jar" DbPing.java
+java  -cp ".;C:\libs\mysql-connector-j-9.6.0.jar" DbPing
+<2>編+執：
+java -cp".;C:\libs\mysql-connector-j-9.6.0.jar" DbPing.java
+
+★java -cp".(表示些資料夾);C:\libs\mysql-connector-j-9.6.0.jar(放driver的資料路徑)" <要執行的java檔>
+=====================================
+Step1->先建CREATE DATABASE javaweb;==>CREATE DATABASE <自已想資料庫名>
+
+Step2->再建切換資料夾->USE javaweb;
+
+Step3->查是否建立成功==>show databases;
+
+Step4->create table persion(
+               id integer not null,
+               name varchar(255) not null,
+               phone varchar(255) not null,
+               primary key (id));    ==>老師寫法。
+
+  chatgpt寫法
+  CREATE TABLE users (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    username VARCHAR(50) NOT NULL,
+    password VARCHAR(100) NOT NULL,
+    email VARCHAR(100),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);      
+          //AUTO_INCREMENT    (Java 插入時不用給 id會自動遞增)
+        //TIMESTAMP DEFAULT CURRENT_TIMESTAMP   (自動存時間，default是預設值)
+
+① 查看表
+SHOW TABLES;
+② 看結構
+DESC users(自已設的名稱);
+③ 看完整SQL
+SHOW CREATE TABLE users(自已設的名稱);

@@ -1,0 +1,4 @@
+javac -cp ".;C:\libs\mysql-connector-j-9.6.0.jar" DbPing.java
+java  -cp ".;C:\libs\mysql-connector-j-9.6.0.jar" DbPing
+
+要先去下找資料庫的dirver 透過dirver才能連上資料庫

@@ -1,0 +1,81 @@
+DDL(create alter drop)
+
+      create |[database|table|view|index]
+
+      alter |[database|table|view|index]
+
+     drop |[database|table|view|index]
+
+
+
+===================
+數 int,bigint,float,double
+文字 char、nchar、varchar、nvarchar、varchar2、nvarchar
+時間 date、datetime、timestamp
+二進 binary、blob
+=================
+
+CREATE TABLE users (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(50),
+    email VARCHAR(100),
+    age INT
+);
+
+DROP TABLE users;(刪除資料表)
+
+
+ALTER TABLE users ADD phone VARCHAR(20);(增加一個phone欄位)
+
+ALTER TABLE users MODIFY phone INT;(將phone改成int)
+===============================================
+
+DML(對資料CRUD)
+
+|   新增  insert into person (id,age,city) values (1,25,'TP');   insert into <table名稱> (欄1,欄2,欄3) values (欄1值,欄2值,欄3值);
+|===================================================================================
+|
+|   刪除   delete from person where id=2;                                   delete from <table名稱> where <刪除目標> ;
+|=======================================================================================
+|
+| 修改 update person set id=10,age=18 where id=1;         update <table名稱> set  <設定欄x=多少> , <設定欄2x=多少> where <修改的目標>
+|=====================================================================
+| 查詢 select age from person where id=1;          select <要查的欄1>,<要查的欄2>,<要查的欄3>  from <table名稱> where <查的目標>
+
+|       select * from person;(全查)
+        查全部
+SELECT * FROM users;
+
+查指定欄位
+SELECT name, age FROM users;
+
+條件查詢
+SELECT * FROM users WHERE age > 30;
+
+AND / OR
+SELECT * FROM users
+WHERE age > 30 AND name = '阿澤';
+
+排序 ORDER BY
+SELECT * FROM users
+ORDER BY age DESC;
+
+前幾筆（MySQL）
+SELECT * FROM users
+LIMIT 5;
+======================================================
+
+DCL(設定資料訪問權限)
+
+   grant  予使用者權
+   revoke 銷使用者權限
+======================================================
+
+TCL(控制交易)
+
+begin transaction / start transcation(啟動)
+
+commit 正常結束=>資料持久化
+rollback異常結束=>資料還原
+
+
